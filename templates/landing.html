@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPENSE TRACKER — Track Smarter. Spend Better. Live Financially Free.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/nexora.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
+</head>
+<body class="landing-body">
+  <div class="landing-aurora"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="landing-nav">
+    <a href="/" class="brand-mark">
+      <div class="brand-orb">ET</div>
+      <span class="brand-text">EXPENSE TRACKER</span>
+    </a>
+    <div class="landing-nav-links">
+      <a href="#features" class="btn btn-secondary btn-sm">Features</a>
+      {% if is_authenticated %}
+      <a href="/app" class="btn btn-primary btn-sm">Open Platform</a>
+      {% else %}
+      <a href="/auth?mode=login" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="/auth?mode=register" class="btn btn-primary btn-sm">Get Started</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main>
+    <section class="landing-hero">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <i data-lucide="cpu"></i>
+          <span>AGENTIC AI POWERED INTELLIGENT EXPENSE MANAGEMENT AND FINANCIAL PLANNING SYSTEM</span>
+        </div>
+        <h1 class="hero-logo-title">EXPENSE TRACKER</h1>
+        <div class="hero-tagline">Track Smarter. Spend Better. Live Financially Free.</div>
+        <p class="hero-desc">
+          Beyond passive expense charts. Powered by a multi-agent AI orchestrator, Financial Autopilot
+          analyses your real ledger, coordinates 6 specialized financial agents, verifies simulations,
+          scans receipts with OCR, and asks your approval before every change.
+        </p>
+
+        <div class="hero-ctas">
+          {% if is_authenticated %}
+          <a href="/app" class="btn btn-primary">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Launch Financial Autopilot</span>
+          </a>
+          {% else %}
+          <a href="/auth?mode=register" class="btn btn-primary">
+            <i data-lucide="rocket"></i>
+            <span>Get Started</span>
+          </a>
+          {% endif %}
+          <a href="#features" class="btn btn-secondary" id="explore-btn">
+            <i data-lucide="compass"></i>
+            <span>Explore Features</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric-item">
+            <strong>6 AI Agents</strong>
+            <span>Autopilot, Budget, Goal &amp; OCR</span>
+          </div>
+          <div class="hero-metric-item">
+            <strong>20 Currencies</strong>
+            <span>INR ₹ Default + Live/Cached FX</span>
+          </div>
+          <div class="hero-metric-item">
+            <strong>Human-in-Loop</strong>
+            <span>Explicit Approval Before Changes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sphere-stage">
+        <div class="sphere-halo"></div>
+        <div class="sphere-ring r1"></div>
+        <div class="sphere-ring r2"></div>
+        <canvas id="sphere-canvas" width="380" height="380"></canvas>
+
+        <!-- 3D-style Floating Financial Objects -->
+        <div class="float-obj-3d obj-rupee">
+          <div class="obj-icon">₹</div>
+          <div>
+            <div style="color:#67E8F9;font-weight:700;">Financial Autopilot</div>
+            <div style="color:#9CA3B8;font-size:0.72rem;">Plan &rarr; Verify &rarr; Approve</div>
+          </div>
+        </div>
+
+        <div class="float-obj-3d obj-shield">
+          <div class="obj-icon" style="background:linear-gradient(135deg,#EC4899,#8B5CF6);"><i data-lucide="shield-check" style="width:16px;height:16px;"></i></div>
+          <div>
+            <div style="color:#F9A8D4;font-weight:700;">Budget Guardian</div>
+            <div style="color:#9CA3B8;font-size:0.72rem;">Real-time limit protection</div>
+          </div>
+        </div>
+
+        <div class="float-obj-3d obj-dna">
+          <div class="obj-icon" style="background:linear-gradient(135deg,#06B6D4,#3B82F6);"><i data-lucide="scan-line" style="width:16px;height:16px;"></i></div>
+          <div>
+            <div style="color:#C4B5FD;font-weight:700;">Receipt OCR Agent</div>
+            <div style="color:#9CA3B8;font-size:0.72rem;">Extract &amp; verify in seconds</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <div class="section-head">
+        <span class="badge badge-cyan" style="margin-bottom:12px;">AGENTIC AI ARCHITECTURE</span>
+        <h2>Six Specialized Agents. One Intelligent Financial Core.</h2>
+        <p>Every insight, plan, and simulation is computed strictly from your isolated SQLite ledger with full tool-call transparency.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="glass-card glow-border feature-card">
+          <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+          <h3>Financial Autopilot</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Ask "Help me save ₹3,000 next month" and watch the orchestrator plan, run agents, verify math, and queue proposals for your approval.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="bot"></i></div>
+          <h3>AI Agent Activity Centre</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Inspect all 6 specialized agents (Expense, Budget, Goal, Subscription, Simulation, Receipt OCR), tool audit logs, and pending approvals.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="scan-line"></i></div>
+          <h3>Receipt Intelligence OCR</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Upload receipt images to extract merchant, amount, date, and suggested category — saved only after your verification.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="orbit"></i></div>
+          <h3>Future Wallet Simulator</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Model daily savings habits across 30, 90, and 365 days with goal milestone estimates and multi-scenario comparisons.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="radar"></i></div>
+          <h3>Invisible Money &amp; Subscriptions</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Detect repeated small purchases, forgotten subscriptions, and rising costs with exact transaction evidence.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="dna"></i></div>
+          <h3>Spending DNA &amp; Time Machine</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Visualize your behavioral Spending DNA radar and compare alternative habit scenarios over a 12-month horizon.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="shield-alert"></i></div>
+          <h3>Financial Stress Test</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Simulate income drops, +20% expense spikes, and unexpected emergencies to measure remaining balance and runway.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-icon"><i data-lucide="globe"></i></div>
+          <h3>Indian-First &amp; Global FX</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">INR ₹ default with Indian numbering, UPI/Cash/Card tracking, 20 currencies, live/cached timestamps, and PDF/CSV reports.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div><strong style="color:#fff;">EXPENSE TRACKER</strong> &mdash; Track Smarter. Spend Better. Live Financially Free.</div>
+    <div>Agentic AI Powered Intelligent Expense Management &amp; Financial Planning System</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>EXPENSE TRACKER — Sign In / Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/nexora.css') }}" />
+  <style>
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(139, 92, 246, 0.2), transparent 40%),
+        radial-gradient(circle at 82% 82%, rgba(6, 182, 212, 0.16), transparent 42%),
+        var(--bg-obsidian);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 450px;
+      padding: 30px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .auth-tab.active {
+      background: var(--grad-primary);
+      color: #fff;
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .password-wrap .form-control {
+      padding-right: 42px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+    }
+    .auth-error {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FECACA;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="glass-card glow-border auth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <a href="/" class="brand-mark">
+          <div class="brand-orb">ET</div>
+          <span class="brand-text">EXPENSE TRACKER</span>
+        </a>
+        <a href="/" class="btn btn-secondary btn-sm">Back</a>
+      </div>
+      <p style="color:var(--text-secondary);font-size:0.86rem;margin:6px 0 0;">
+        Track Smarter. Spend Better. Live Financially Free.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab {% if mode != 'register' %}active{% endif %}" data-tab="login">Sign In</button>
+        <button type="button" class="auth-tab {% if mode == 'register' %}active{% endif %}" data-tab="register">Create Account</button>
+      </div>
+
+      <div id="auth-error" class="auth-error"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" style="{% if mode == 'register' %}display:none;{% endif %}display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input id="login-email" type="email" class="form-control" placeholder="you@college.edu" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" class="form-control" placeholder="Enter your password" required />
+            <button type="button" class="pw-toggle" data-target="login-password" aria-label="Toggle password visibility">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+          <i data-lucide="log-in"></i>
+          <span>Sign In to Expense Tracker</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" style="{% if mode != 'register' %}display:none;{% endif %}display:flex;flex-direction:column;gap:13px;">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" class="form-control" placeholder="Aarav Sharma" minlength="2" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" class="form-control" placeholder="aarav@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 8 chars, letters + numbers)</label>
+          <div class="password-wrap">
+            <input id="reg-password" type="password" class="form-control" placeholder="Create a strong password" minlength="8" required />
+            <button type="button" class="pw-toggle" data-target="reg-password" aria-label="Toggle password visibility">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-confirm">Confirm Password</label>
+          <div class="password-wrap">
+            <input id="reg-confirm" type="password" class="form-control" placeholder="Repeat password" minlength="8" required />
+            <button type="button" class="pw-toggle" data-target="reg-confirm" aria-label="Toggle password visibility">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+          <i data-lucide="user-plus"></i>
+          <span>Create Expense Tracker Account</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
